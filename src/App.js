@@ -48,7 +48,7 @@ export default function App() {
 
       setTimeout(() => {
         setFlippedCardsIndexes([]);
-      }, 1000);
+      }, 500);
     }
   }
 
