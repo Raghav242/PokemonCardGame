@@ -13,30 +13,54 @@ export const pokemons = [
   { id: "132", name: "ditto" },
   { id: "133", name: "eevee" },
 ];
+
 const doublePokemon = shuffle([...pokemons, ...pokemons]);
 
 export default function App() {
-  const [flippedCardsIndexes, setFlippedCardsIndexes] = useState([]); // Using index | this state only has 2 items max
+  const [flippedCardsIndexes, setFlippedCardsIndexes] = useState([]); // Max 2 items
+  const [moves, setMoves] = useState(0);
+  const [matchedCards, setmatchedCard] = useState([]);
 
   function flipCard(index) {
-    // if same card was clicked do nothing
-    if (flippedCardsIndexes.includes(index)) return;
+    if (flippedCardsIndexes.includes(index) || matchedCards.includes(index)) return;
 
-    setFlippedCardsIndexes((current) => [...current, index]);
+    const newFlipped = [...flippedCardsIndexes, index];
+    setFlippedCardsIndexes(newFlipped);
+    setMoves((prev) => prev + 1);
+
+    if (newFlipped.length === 2) {
+      const [firstIndex, secondIndex] = newFlipped;
+
+      if (doublePokemon[firstIndex].id === doublePokemon[secondIndex].id) {
+        setmatchedCard((prev) => {
+          const updatedMatches = [...prev, firstIndex, secondIndex];
+
+          // Check for a win
+          if (updatedMatches.length === doublePokemon.length) {
+            setTimeout(() => {
+              alert("You won!");
+            }, 500);
+          }
+
+          return updatedMatches;
+        });
+      }
+
+      setTimeout(() => {
+        setFlippedCardsIndexes([]);
+      }, 1000);
+    }
   }
 
   return (
     <div className="app">
       <p data-testid="moves-count">
-        0 <strong>moves</strong>
+        {moves} <strong>moves</strong>
       </p>
 
       <div className="cards">
         {doublePokemon.map((pokemon, index) => {
-          let isFlipped = false;
-
-          // if card is flipped, show the pokemon image by setting isFlipped to true
-          if (flippedCardsIndexes.includes(index)) isFlipped = true;
+          let isFlipped = flippedCardsIndexes.includes(index) || matchedCards.includes(index);
 
           return (
             <PokemonCard
@@ -59,6 +83,7 @@ export function PokemonCard({ index, pokemon, isFlipped, flipCard }) {
       className={`pokemon-card ${isFlipped ? "flipped" : ""}`}
       onClick={() => flipCard(index)}
       aria-label={`pokemon-card-${pokemon.name}`}
+      disabled={isFlipped} 
     >
       <div className="inner">
         <div className="front">
