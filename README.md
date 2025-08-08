@@ -2,6 +2,8 @@
 
 A fun and interactive memory card game built with React, featuring your favorite Pokémon characters!
 
+Play Here - https://pokemon-card-game-liart.vercel.app/
+
 ## 🎯 Game Overview
 
 Test your memory skills with this classic card-matching game! Flip cards to reveal hidden Pokémon, find matching pairs, and try to complete the game in as few moves as possible.
