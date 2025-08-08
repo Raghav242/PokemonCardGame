@@ -31,7 +31,7 @@ export default function App() {
     if (newFlipped.length === 2) {
       const [firstIndex, secondIndex] = newFlipped;
 
-      if (doublePokemon[firstIndex].id === doublePokemon[secondIndex].id) {
+      if (doublePokemon[firstIndex].id === doublePokemon  [secondIndex].id) {
         setmatchedCard((prev) => {
           const updatedMatches = [...prev, firstIndex, secondIndex];
 
